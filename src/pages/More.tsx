@@ -6,6 +6,7 @@ import { toISODate } from '../lib/dates'
 import { getSyncStatus, onSyncStatus, pendingCount, syncNow, type SyncStatus } from '../lib/sync'
 import { supabase } from '../lib/supabase'
 import { Sheet } from '../components/Sheet'
+import { InstallPrompt } from '../components/InstallPrompt'
 import { IconBack, IconChevron, IconSync } from '../components/Icons'
 
 function useSyncStatus() {
@@ -20,7 +21,6 @@ export function More({ email }: { email: string }) {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const [pwOpen, setPwOpen] = useState(params.get('reset') === '1')
-  const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone
 
   const statusText =
     status.state === 'syncing' ? 'Syncing…'
@@ -80,9 +80,7 @@ export function More({ email }: { email: string }) {
         <button className="row" onClick={signOut}><span className="grow t neg">Sign out</span></button>
       </div>
 
-      {!standalone && (
-        <p className="notice"><strong>Install on iPhone:</strong> open this page in Safari, tap Share, then <em>Add to Home Screen</em>.</p>
-      )}
+      <InstallPrompt />
       <p className="center mono small muted">DAILY TRACKER · V{__APP_VERSION__}</p>
 
       {pwOpen && <ChangePassword onClose={() => { setPwOpen(false); if (params.get('reset')) setParams({}) }} />}

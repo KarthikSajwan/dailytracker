@@ -8,6 +8,7 @@ import '@fontsource/geist-mono/latin-400.css'
 import '@fontsource/geist-mono/latin-500.css'
 import '@fontsource/instrument-serif/latin-400.css'
 import '@fontsource/instrument-serif/latin-400-italic.css'
+import './lib/install' // capture the install event before React mounts
 import App from './App'
 import { isConfigured, supabase } from './lib/supabase'
 import './styles.css'

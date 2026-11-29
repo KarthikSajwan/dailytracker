@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
+import { InstallPrompt } from '../components/InstallPrompt'
 
 export function Login() {
   const [mode, setMode] = useState<'signin' | 'signup' | 'reset'>('signin')
@@ -69,6 +70,7 @@ export function Login() {
           <button className="link" onClick={() => setMode('signin')}>Back to sign in</button>
         )}
       </div>
+      <div style={{ marginTop: 28 }}><InstallPrompt /></div>
     </div>
   )
 }

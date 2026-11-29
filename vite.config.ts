@@ -14,6 +14,7 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['favicon.png', 'icons/apple-touch-icon.png'],
       manifest: {
+        id: './',
         name: 'Daily Tracker',
         short_name: 'Tracker',
         description: 'Daily checklist, workouts, body weight and goals.',
