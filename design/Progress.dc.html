@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#3A3A37}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F6F3; color: #0E0E0E; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 56px 20px 12px; box-sizing: border-box; overflow: hidden">
+    <header style="display: flex; justify-content: space-between; align-items: flex-end">
+      <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 46px; line-height: 1">Progress</h1>
+      <div role="group" aria-label="Range" style="display: flex; gap: 2px; background: #ECECE7; border-radius: 12px; padding: 3px">
+        <sc-for list="{{ranges}}" as="r" hint-placeholder-count="4">
+          <sc-if value="{{r.active}}">
+            <button type="button" aria-pressed="true" style="height: 30px; min-width: 40px; border: 0; border-radius: 9px; background: #FFFFFF; font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500; color: #0E0E0E; cursor: pointer">{{r.label}}</button>
+          </sc-if>
+          <sc-if value="{{r.idle}}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{r.pick}}" aria-pressed="false" style="height: 30px; min-width: 40px; border: 0; border-radius: 9px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 12px; color: #5E5E5A; cursor: pointer">{{r.label}}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+    </header>
+
+    <section style="background: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end">
+        <div>
+          <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #6A6A66">BODY WEIGHT</p>
+          <p style="margin: 6px 0 0; font-family: 'Geist Mono', monospace; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">78.4<span style="font-size: 15px; color: #6A6A66; margin-left: 4px; letter-spacing: 0">kg</span></p>
+        </div>
+        <span style="display: flex; align-items: center; gap: 4px; background: {{accent}}; border-radius: 999px; padding: 5px 10px; font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+          {{delta}}
+        </span>
+      </div>
+      <svg width="350" height="120" viewBox="0 0 350 120" role="img" aria-label="Body weight trend, {{rangeName}}" style="display: block; width: 100%; height: auto; overflow: visible">
+        <line x1="0" y1="20" x2="350" y2="20" stroke="#F0F0EB" stroke-width="1"></line>
+        <line x1="0" y1="60" x2="350" y2="60" stroke="#F0F0EB" stroke-width="1"></line>
+        <line x1="0" y1="100" x2="350" y2="100" stroke="#F0F0EB" stroke-width="1"></line>
+        <line x1="0" y1="{{goalY}}" x2="350" y2="{{goalY}}" stroke="#0E0E0E" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"></line>
+        <polyline points="{{points}}" fill="none" stroke="#0E0E0E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+        <circle cx="{{lastX}}" cy="{{lastY}}" r="6" fill="{{accent}}" stroke="#0E0E0E" stroke-width="2"></circle>
+      </svg>
+      <div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6A6A66">
+        <span>{{startLabel}}</span><span>Goal 75.0 kg</span><span>Today</span>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Consistency</h2>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6A6A66">{{activeDays}} OF 30 DAYS</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px">
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="30">
+          <sc-if value="{{c.full}}">
+            <div style="height: 24px; border-radius: 6px; background: #0E0E0E"></div>
+          </sc-if>
+          <sc-if value="{{c.part}}">
+            <div style="height: 24px; border-radius: 6px; background: #A9A9A4"></div>
+          </sc-if>
+          <sc-if value="{{c.none}}" hint-placeholder-val="{{ true }}">
+            <div style="height: 24px; border-radius: 6px; background: #EDEDE8"></div>
+          </sc-if>
+          <sc-if value="{{c.today}}">
+            <div style="height: 24px; border-radius: 6px; background: {{accent}}; box-shadow: inset 0 0 0 1.5px #0E0E0E"></div>
+          </sc-if>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 14px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6A6A66">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0E0E0E"></span>Workout + checklist</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #A9A9A4"></span>Checklist only</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 600">Personal bests</h2>
+      <div style="background: #FFFFFF; border-radius: 20px; overflow: hidden">
+        <sc-for list="{{pbs}}" as="p" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 16px; border-bottom: 1px solid #F0F0EB">
+            <span style="font-size: 15px">{{p.name}}</span>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 500">{{p.best}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+
+  <nav aria-label="Main" style="height: 84px; flex: none; box-sizing: border-box; padding: 8px 8px 26px; border-top: 1px solid #E6E6E1; background: #F6F6F3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #6A6A66; font-size: 11px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+      Today
+    </a>
+    <a href="Workout.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #6A6A66; font-size: 11px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"></path></svg>
+      Log
+    </a>
+    <a href="Progress.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #0E0E0E; font-size: 11px; font-weight: 600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8"></path></svg>
+      Progress
+    </a>
+    <a href="Goals.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #6A6A66; font-size: 11px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg>
+      Goals
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D7FF3D","options":["#D7FF3D","#FF6A3D","#7CC4FF","#FFFFFF"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#D7FF3D';
+    const range = (this.state && this.state.range) || '1M';
+    const series = {
+      '1W': { data: [79.0, 78.9, 78.8, 78.9, 78.6, 78.5, 78.4], start: 'Mon', name: 'last 7 days', delta: '0.6 kg' },
+      '1M': { data: [80.0, 79.8, 79.9, 79.6, 79.5, 79.6, 79.2, 79.1, 79.2, 78.9, 78.8, 78.9, 78.6, 78.5, 78.4], start: '30 Oct', name: 'last 30 days', delta: '1.6 kg' },
+      '3M': { data: [81.8, 81.5, 81.6, 81.1, 80.9, 80.7, 80.8, 80.3, 80.0, 79.6, 79.2, 78.9, 78.4], start: 'Aug', name: 'last 3 months', delta: '3.4 kg' },
+      '1Y': { data: [84.2, 83.5, 83.9, 83.0, 82.6, 82.8, 81.9, 81.5, 80.8, 80.0, 79.1, 78.4], start: 'Dec', name: 'last year', delta: '5.8 kg' }
+    };
+    const s = series[range];
+    const all = s.data.concat([75]);
+    const max = Math.max.apply(null, all) + 0.3;
+    const min = Math.min.apply(null, all) - 0.3;
+    const y = (v) => Math.round((10 + ((max - v) / (max - min)) * 100) * 10) / 10;
+    const step = 340 / (s.data.length - 1);
+    const pts = s.data.map((v, i) => [Math.round((5 + i * step) * 10) / 10, y(v)]);
+    const last = pts[pts.length - 1];
+    const ranges = ['1W', '1M', '3M', '1Y'].map((r) => ({
+      label: r, active: r === range, idle: r !== range,
+      pick: () => this.setState({ range: r })
+    }));
+    const pattern = 'ffpfnfffpfnffpffnfpffnffpnffnt';
+    const cells = pattern.split('').map((k) => ({ full: k === 'f', part: k === 'p', none: k === 'n', today: k === 't' }));
+    const activeDays = cells.filter((c) => c.full || c.part).length;
+    const pbs = [
+      { name: 'Leg press', best: '140 kg × 12' },
+      { name: 'Lat pulldown', best: '60 kg × 10' },
+      { name: 'Chest press', best: '55 kg × 8' }
+    ];
+    return {
+      accent, ranges, points: pts.map((p) => p.join(',')).join(' '),
+      lastX: last[0], lastY: last[1], goalY: y(75),
+      startLabel: s.start, rangeName: s.name, delta: s.delta,
+      cells, activeDays, pbs
+    };
+  }
+}
+</script>
+</body>
+</html>
